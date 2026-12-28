@@ -1,0 +1,101 @@
+product_id,name,category,price,stock_qty,color,tags,description
+P101,AeroStep Road Runner - Blue,Footwear,3200,18,Blue,running;sports;mesh;shoe;running shoe,Lightweight blue running shoes with a breathable mesh upper for daily road runs.
+P102,AeroStep Road Runner - Red,Footwear,3200,4,Red,running;sports;mesh;shoe;running shoe,Red running shoes with a breathable mesh upper and cushioned sole for daily jogging.
+P103,SwiftPace Lite - Black,Footwear,1850,25,Black,running;budget;lightweight;shoe;running shoe,Budget black running shoes with a light foam sole for beginners.
+P104,Stride Runner - Black,Footwear,2450,12,Black,running;sports;cushioned;shoe;running shoe,Black running shoes with soft cushioning for comfortable morning runs.
+P105,Stride Runner - White,Footwear,2450,0,White,running;sports;cushioned;shoe;running shoe,White running shoes with soft cushioning for comfortable morning runs.
+P106,Regal Oxford - Black,Footwear,5200,9,Black,leather;formal;office;shoe;formal shoe,Classic black leather shoe with lace-up styling for office and formal events.
+P107,Regal Oxford - Brown,Footwear,5400,8,Brown,leather;formal;office;shoe;formal shoe,Polished brown leather shoe with lace-up styling for meetings and weddings.
+P108,Metro Loafer - Black,Footwear,3600,14,Black,leather;loafer;slip-on;shoe;slip-on shoe,Black leather slip-on loafers that pair well with office or casual outfits.
+P109,Metro Loafer - Tan,Footwear,3600,0,Tan,leather;loafer;slip-on;shoe;slip-on shoe,Tan leather slip-on loafers with a soft insole for all-day wear.
+P110,Urban Court Sneaker - White,Footwear,2900,22,White,sneaker;casual;everyday;shoe;sneakers,Clean white casual sneakers that match jeans and everyday clothes.
+P111,Urban Court Sneaker - Black,Footwear,2900,2,Black,sneaker;casual;everyday;shoe;sneakers,Black casual sneakers with a durable rubber sole for everyday use.
+P112,TrailGrip Hiking Boot - Brown,Footwear,6800,7,Brown,hiking;boot;outdoor;shoe;hiking shoe,Sturdy brown hiking boots with a high-grip sole for rough trails.
+P113,ComfortWalk Sandal - Brown,Footwear,1200,30,Brown,sandal;leather;summer;shoe,Brown leather sandals with adjustable straps for warm weather.
+P114,CloudSoft Slide - Grey,Footwear,450,48,Grey,slides;home;budget;shoe,Soft grey slides suitable for home use and short walks.
+P115,Grace Block Heel - Beige,Footwear,2700,5,Beige,heels;women;party;shoe,Beige block heels that offer stable height for parties and office wear.
+P116,Bella Ballet Flat - Maroon,Footwear,1650,16,Maroon,flats;women;casual;shoe,Maroon ballet flats with a flexible sole for comfortable daily wear.
+P117,AirFlex Trainer - Black,Footwear,2800,0,Black,running;gym;training;shoe;running shoe;sports shoe,Black training shoes with flexible soles for running and gym workouts.
+P118,EchoBuds Mini - Black,Electronics,1490,35,Black,wireless;earbuds;bluetooth,Compact black wireless earbuds with a pocket-sized charging case.
+P119,EchoBuds Mini - White,Electronics,1490,0,White,wireless;earbuds;bluetooth,Compact white wireless earbuds with a pocket-sized charging case.
+P120,EchoBuds Pro ANC - Black,Electronics,4800,11,Black,wireless;earbuds;noise-cancelling,Black wireless earbuds with active noise cancellation for travel and calls.
+P121,BassWave Headphones - Blue,Electronics,3500,8,Blue,wireless;headphones;bass,Blue over-ear wireless headphones with deep bass and padded cushions.
+P122,BassWave Headphones - Black,Electronics,3500,1,Black,wireless;headphones;bass,Black over-ear wireless headphones with deep bass and padded cushions.
+P123,StudyMate Wired Earphones - White,Electronics,390,60,White,wired;earphones;budget,Affordable white wired earphones with a built-in microphone for online classes.
+P124,PulseFit Smartwatch - Black,Electronics,3900,20,Black,smartwatch;fitness;heart-rate,"Black smartwatch that tracks steps, sleep and heart rate."
+P125,PulseFit Smartwatch - Pink,Electronics,3900,4,Pink,smartwatch;fitness;heart-rate,"Pink smartwatch that tracks steps, sleep and heart rate."
+P126,BoomBox Go Speaker - Red,Electronics,2200,17,Red,speaker;bluetooth;portable,Portable red Bluetooth speaker with loud sound for small gatherings.
+P127,PowerVault 10000mAh - Black,Electronics,1350,40,Black,powerbank;charger;portable,Slim 10000mAh power bank for charging phones on the go.
+P128,PowerVault 20000mAh - Blue,Electronics,2400,0,Blue,powerbank;charger;fast-charging,High-capacity 20000mAh power bank with fast charging support.
+P129,ClickPro Wireless Mouse - Grey,Electronics,750,9,Grey,mouse;wireless;computer,Quiet grey wireless mouse suited to office and study desks.
+P130,KeyForge Mechanical Keyboard - Black,Electronics,4200,6,Black,keyboard;mechanical;gaming,Black mechanical keyboard with backlit keys for typing and gaming.
+P131,ViewMax 24 Inch Monitor - Black,Electronics,16500,0,Black,monitor;full-hd;computer,24 inch Full HD monitor with slim borders for work and study.
+P132,NovaTab 10 Tablet - Silver,Electronics,24500,3,Silver,tablet;study;entertainment,"10 inch silver tablet for online classes, reading and video."
+P133,Orbit X5 Smartphone - Blue,Electronics,22000,10,Blue,smartphone;android;camera,Blue Android smartphone with a sharp camera and long battery life.
+P134,AeroBook 14 Laptop - Silver,Electronics,58500,2,Silver,laptop;work;study,Lightweight 14 inch silver laptop for office work and coursework.
+P135,BrewQuick Electric Kettle - Silver,Home,1450,24,Silver,kettle;kitchen;electric,1.8 litre stainless steel kettle that boils water quickly.
+P136,ChefSpin Blender - White,Home,3200,13,White,blender;kitchen;juice,"White kitchen blender for juices, shakes and soft pastes."
+P137,RiceEase Cooker - Red,Home,3800,9,Red,rice-cooker;kitchen;electric,Red electric rice cooker sized for a small family.
+P138,CrispAir Fryer - Black,Home,7500,0,Black,air-fryer;kitchen;healthy,Black air fryer for preparing snacks with very little oil.
+P139,HeatWave Microwave Oven - Black,Home,12500,4,Black,microwave;oven;kitchen,Compact microwave oven for reheating and simple cooking.
+P140,BreezeCool Table Fan - White,Home,2300,27,White,fan;cooling;summer,White table fan with three speed settings for hot days.
+P141,BreezeCool Rechargeable Fan - Blue,Home,3400,2,Blue,fan;rechargeable;load-shedding,Blue rechargeable fan that keeps running during power cuts.
+P142,GlowDesk LED Lamp - White,Home,950,31,White,lamp;study;led,Adjustable LED desk lamp with soft light for studying.
+P143,GlowDesk LED Lamp - Black,Home,950,0,Black,lamp;study;led,Black adjustable LED desk lamp with soft light for late-night work.
+P144,SoftNest Cotton Bedsheet - Blue,Home,1800,8,Blue,bedsheet;cotton;bedroom,Blue cotton double bedsheet with two matching pillow covers.
+P145,SoftNest Cotton Bedsheet - Pink,Home,1800,15,Pink,bedsheet;cotton;bedroom,Pink cotton double bedsheet with two matching pillow covers.
+P146,CloudRest Pillow Pair - White,Home,1100,22,White,pillow;bedroom;comfort,Set of two soft white pillows for comfortable sleep.
+P147,StoneServe Dinner Set - White,Home,5600,5,White,dinnerware;ceramic;dining,24 piece white ceramic dinner set for family meals.
+P148,EverSteel Cookware Set - Silver,Home,6400,8,Silver,cookware;kitchen;steel,Five piece stainless steel cookware set with lids.
+P149,PureSip Water Bottle - Green,Home,550,55,Green,bottle;steel;travel,Green insulated steel bottle that keeps drinks cold for hours.
+P150,DustAway Vacuum Cleaner - Red,Home,9800,1,Red,vacuum;cleaning;appliance,"Red vacuum cleaner for floors, sofas and tight corners."
+P151,TimberTick Wall Clock - Brown,Home,850,18,Brown,clock;decor;living-room,Brown wooden-finish wall clock with a quiet movement.
+P152,PureLeaf Face Wash - Green,Beauty,380,45,Green,facewash;skincare;neem,Neem face wash that gently cleans oily skin.
+P153,DewDrop Moisturizer - White,Beauty,650,28,White,moisturizer;skincare;dry-skin,Light daily moisturizer that helps soften dry skin.
+P154,SunGuard SPF 50 Sunscreen - White,Beauty,890,0,White,sunscreen;skincare;spf50,SPF 50 sunscreen lotion for daily outdoor protection.
+P155,GlowBright Vitamin C Serum - Orange,Beauty,1250,12,Orange,serum;vitamin-c;skincare,Vitamin C serum for a brighter-looking complexion.
+P156,VelvetTouch Matte Lipstick - Red,Beauty,550,36,Red,lipstick;makeup;matte,"Red matte lipstick with a smooth, long-wearing finish."
+P157,VelvetTouch Matte Lipstick - Nude,Beauty,550,21,Nude,lipstick;makeup;matte,Nude matte lipstick suited to everyday office looks.
+P158,VelvetTouch Matte Lipstick - Pink,Beauty,550,0,Pink,lipstick;makeup;matte,"Pink matte lipstick with a soft, smooth finish."
+P159,SilkStrand Shampoo - Purple,Beauty,480,42,Purple,shampoo;haircare;smooth,Shampoo that leaves hair feeling smooth and manageable.
+P160,SilkStrand Conditioner - Purple,Beauty,520,3,Purple,conditioner;haircare;smooth,Conditioner that helps detangle and soften hair after washing.
+P161,RootCare Hair Oil - Yellow,Beauty,320,50,Yellow,hair-oil;haircare;coconut,Coconut-based hair oil for regular scalp massage.
+P162,AquaMist Perfume - Blue,Beauty,2200,7,Blue,perfume;fragrance;men,Fresh aquatic perfume for men in a blue bottle.
+P163,BloomAura Perfume - Pink,Beauty,2400,4,Pink,perfume;fragrance;women,"Floral perfume for women with a light, sweet scent."
+P164,SleekPro Hair Dryer - Black,Beauty,1900,14,Black,hairdryer;haircare;appliance,Black hair dryer with two heat settings for quick drying.
+P165,SleekPro Hair Straightener - Black,Beauty,2100,0,Black,straightener;haircare;styling,Ceramic-plate hair straightener for smooth styling.
+P166,SharpEdge Beard Trimmer - Black,Beauty,1600,23,Black,trimmer;grooming;men,Rechargeable beard trimmer with adjustable length settings.
+P167,NightBloom Body Lotion - White,Beauty,590,26,White,lotion;body-care;moisturizing,Body lotion that helps keep skin soft in dry weather.
+P168,BrushCraft Makeup Set - Gold,Beauty,1350,5,Gold,brushes;makeup;set,Set of ten soft makeup brushes with a storage pouch.
+P169,EverydayCotton T-Shirt - Black,Clothing,450,60,Black,tshirt;cotton;casual,Soft black cotton T-shirt for everyday casual wear.
+P170,EverydayCotton T-Shirt - White,Clothing,450,0,White,tshirt;cotton;casual,Soft white cotton T-shirt that pairs with any outfit.
+P171,EverydayCotton T-Shirt - Navy,Clothing,450,0,Navy,tshirt;cotton;casual,Soft navy cotton T-shirt for relaxed daily wear.
+P172,OfficeLine Formal Shirt - White,Clothing,1450,18,White,shirt;formal;office,White full-sleeve formal shirt for office and interviews.
+P173,OfficeLine Formal Shirt - Sky Blue,Clothing,1450,2,Sky Blue,shirt;formal;office,Sky blue full-sleeve formal shirt with a neat fit.
+P174,DenimCore Slim Jeans - Blue,Clothing,1850,25,Blue,jeans;denim;slim-fit,Blue slim-fit denim jeans with a little stretch.
+P175,DenimCore Slim Jeans - Black,Clothing,1850,10,Black,jeans;denim;slim-fit,Black slim-fit denim jeans for casual outings.
+P176,Heritage Cotton Panjabi - White,Clothing,2200,16,White,panjabi;festive;cotton,White cotton panjabi suited to Eid and Friday wear.
+P177,Heritage Cotton Panjabi - Maroon,Clothing,2600,0,Maroon,panjabi;festive;cotton,Maroon panjabi with subtle embroidery for festive occasions.
+P178,Rangdhonu Saree - Red,Clothing,3800,8,Red,saree;women;festive,Red saree with a woven border for weddings and celebrations.
+P179,DailyEase Kurti - Green,Clothing,1150,29,Green,kurti;women;casual,Green cotton kurti that is comfortable for daily wear.
+P180,CozyKnit Hoodie - Grey,Clothing,1750,7,Grey,hoodie;winter;casual,Warm grey hoodie with a front pocket for cool evenings.
+P181,CozyKnit Hoodie - Black,Clothing,1750,13,Black,hoodie;winter;casual,Warm black hoodie with a front pocket for winter days.
+P182,NorthPeak Winter Jacket - Navy,Clothing,4500,5,Navy,jacket;winter;warm,Padded navy jacket that blocks cold wind.
+P183,FlexMove Track Pants - Black,Clothing,950,32,Black,trackpants;gym;sports,Stretchy black track pants for workouts and lounging.
+P184,ExecutiveFit Blazer - Charcoal,Clothing,6200,11,Charcoal,blazer;formal;office,Charcoal blazer with a tailored look for formal events.
+P185,CraftHide Leather Wallet - Black,Accessories,950,34,Black,wallet;leather;men,Slim black leather wallet with several card slots.
+P186,CraftHide Leather Wallet - Brown,Accessories,950,20,Brown,wallet;leather;men,Slim brown leather wallet with several card slots.
+P187,CraftHide Leather Belt - Black,Accessories,850,26,Black,belt;leather;formal,Black leather belt with a metal buckle for formal wear.
+P188,CraftHide Leather Belt - Brown,Accessories,850,0,Brown,belt;leather;formal,Brown leather belt with a metal buckle for office outfits.
+P189,CarryAll Laptop Backpack - Black,Accessories,2100,17,Black,backpack;laptop;travel,Black backpack with a padded laptop compartment.
+P190,CarryAll Laptop Backpack - Grey,Accessories,2100,7,Grey,backpack;laptop;travel,Grey backpack with a padded laptop compartment and side pockets.
+P191,CityChic Handbag - Tan,Accessories,2600,9,Tan,handbag;women;office,Tan handbag with room for daily essentials.
+P192,CityChic Handbag - Black,Accessories,2600,0,Black,handbag;women;office,Black handbag with a zip closure and inner pockets.
+P193,TimeCraft Analog Watch - Silver,Accessories,2800,12,Silver,watch;analog;men,Silver analog watch with a simple dial and metal strap.
+P194,TimeCraft Analog Watch - Gold,Accessories,3100,9,Gold,watch;analog;women,Gold-tone analog watch with a slim strap.
+P195,SunShade Polarized Sunglasses - Black,Accessories,1200,21,Black,sunglasses;polarized;summer,Black polarized sunglasses that reduce glare.
+P196,RainGuard Folding Umbrella - Navy,Accessories,600,47,Navy,umbrella;rain;portable,Compact navy folding umbrella for the rainy season.
+P197,SportCap Classic - Red,Accessories,350,10,Red,cap;sports;casual,Adjustable red cap for sunny days and sports.
+P198,WarmWrap Shawl - Beige,Accessories,1400,14,Beige,shawl;winter;women,Soft beige shawl for light warmth in winter.
+P199,RoadMate Travel Duffel - Olive,Accessories,2900,7,Olive,duffel;travel;gym,Roomy olive duffel bag for short trips and gym gear.
+P200,PocketSafe Card Holder - Blue,Accessories,400,39,Blue,cardholder;compact;budget,Small blue card holder that fits easily in a pocket.
