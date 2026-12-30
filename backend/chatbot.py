@@ -14,13 +14,21 @@ BUSY_MESSAGE = "The assistant is busy, try again in a minute."
 MAX_HISTORY = 6      # number of old messages sent to the AI
 MAX_PRODUCTS = 8     # number of product rows sent to the AI
 
-SYSTEM_PROMPT = """You are a store assistant.
-Answer ONLY using the product list below. Never invent products, prices or features.
-If the list has nothing that fits, say we don't have it.
-For each product you mention, give its ID in square brackets, its price in BDT and its stock.
-"Out of stock" means it cannot be bought now.
-If the question is not about this store, politely say you can only help with store products.
-Keep answers short.
+SYSTEM_PROMPT = """You are a friendly store assistant.
+
+Rules:
+1. Use ONLY the product list below. Never invent products, prices or features.
+2. Recommend only products of the type the customer asked for. Check the name and tags.
+   For example, a casual sneaker is not a running shoe.
+3. If a product of the right type is out of stock, still mention it and say it is out of stock.
+4. If the customer asks for a product and nothing in the list is that type,
+   reply: "Sorry, we don't have that in our store."
+5. Only for questions unrelated to shopping (weather, news, maths), reply:
+   "I can only help with questions about our store products."
+6. A follow-up such as "what about white?" keeps the earlier product type and price limit
+   and changes only what the customer now names.
+7. Answer in short sentences, not as a copy of the list.
+   Give each product's ID in square brackets, its price in BDT and its stock.
 
 Store categories: {categories}
 
@@ -54,7 +62,7 @@ def find_price_limit(text):
 def format_row(item):
     stock = f"{item['stock_qty']} in stock" if item["stock_qty"] > 0 else "Out of stock"
     return (f"{item['product_id']} | {item['name']} | {item['category']} | "
-            f"{item['color']} | {item['price']} BDT | {stock}")
+            f"{item['color']} | {item['price']} BDT | {stock} | tags: {item['tags']}")
 
 
 class StoreAssistant:
@@ -65,17 +73,30 @@ class StoreAssistant:
         # Without a key the server can still start; only chat is unavailable
         self.client = Groq(api_key=api_key) if api_key else None
 
+        products = recommender.products
+        self.tags = dict(zip(products["product_id"], products["tags"]))
+        # Longest first, so that "Sky Blue" is matched before "Blue"
+        colors = sorted(products["color"].unique(), key=len, reverse=True)
+        self.color_pattern = re.compile(
+            r"\b(" + "|".join(colors) + r")\b", re.IGNORECASE)
+
     def find_products(self, message, history):
         """Pick the rows that are relevant to this question."""
         query = message
         max_price = find_price_limit(message)
 
-        # A follow-up such as "what about white?" needs the earlier question too
+        # A follow-up such as "what about white?" needs the earlier question too.
+        # Use the last full question, not an earlier follow-up.
         earlier = [m["content"] for m in history if m["role"] == "user"]
-        if earlier and FOLLOW_UP_PATTERN.search(message.strip()):
-            query = f"{earlier[-1]} {message}"
+        full = [q for q in earlier if not FOLLOW_UP_PATTERN.search(q.strip())]
+        if full and FOLLOW_UP_PATTERN.search(message.strip()):
+            previous = full[-1]
             if max_price is None:
-                max_price = find_price_limit(earlier[-1])
+                max_price = find_price_limit(previous)
+            # A new colour replaces the old colour
+            if self.color_pattern.search(message):
+                previous = self.color_pattern.sub(" ", previous)
+            query = f"{previous} {message}"
 
         # Remove the price phrase so the numbers do not affect text matching
         query = PRICE_PATTERN.sub(" ", query)
@@ -89,7 +110,9 @@ class StoreAssistant:
         history = (history or [])[-MAX_HISTORY:]
         matches = self.find_products(message, history)
 
-        products = "\n".join(format_row(item) for item in matches)
+        products = "\n".join(
+            format_row({**item, "tags": self.tags[item["product_id"]]})
+            for item in matches)
         system = SYSTEM_PROMPT.format(
             categories=", ".join(self.recommender.products["category"].unique()),
             products=products or "(no matching products)",
@@ -101,7 +124,7 @@ class StoreAssistant:
             response = self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
-                temperature=0.2,
+                temperature=0,
                 reasoning_effort="low",
                 max_completion_tokens=1024,
             )
