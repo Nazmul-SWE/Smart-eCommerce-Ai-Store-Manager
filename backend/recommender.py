@@ -13,13 +13,32 @@ RESULT_COLUMNS = ["product_id", "name", "category", "price", "stock_qty", "color
 NO_MATCH_MESSAGE = "No matching products found."
 
 # Customer words that the catalog writes differently
-SYNONYMS = {"phone": "smartphone", "mobile": "smartphone", "cellphone": "smartphone",
-            "fridge": "refrigerator", "earphone": "earphone earbud"}
+SYNONYMS = {"phone": "smartphone",
+            "mobile": "smartphone", 
+            "cellphone": "smartphone",
+            "fridge": "refrigerator", 
+            "earphone": "earphone earbud",
+            "mother": "women", 
+            "mom": "women", 
+            "wife": "women", 
+            "sister": "women",
+            "father": "men", 
+            "dad": "men", 
+            "husband": "men", 
+            "brother": "men"}
+
+# Words that name a kind of product. If the customer uses one,
+# only products of that kind are returned ("leather shoe" must not give a wallet).
+TYPE_WORDS = set("""shoe sneaker boot sandal slide loafer heel flat earbud headphone
+smartwatch speaker powerbank mouse keyboard monitor tablet smartphone laptop kettle
+blender cooker fryer microwave fan lamp bedsheet pillow cookware bottle clock lipstick
+shampoo perfume trimmer shirt tshirt jean panjabi saree kurti hoodie jacket pant blazer
+wallet belt backpack handbag watch sunglass umbrella cap shawl duffel""".split())
 
 # Ordinary words that name no product and must never be "spell corrected"
 CHAT_WORDS = set("""hav want need buy sell show tell price cost available availability stock
 product item thing store shop please weather today name joke rule ignore say taka bdt
-gift mother father friend looking something anything cheap cheaper cheapest expensive
+gift friend looking something anything cheap cheaper cheapest expensive
 best good new does dont got kind type much many""".split())
 
 
@@ -56,6 +75,10 @@ class Recommender:
         self.vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words="english")
         self.matrix = self.vectorizer.fit_transform(combined.apply(clean))
 
+        # Words in each product's name and tags, used to check the product type
+        titles = self.products["name"] + " " + self.products["tags"]
+        self.title_words = [set(clean(title).split()) for title in titles]
+
     def normalize_query(self, text):
         """Apply synonyms and fix small spelling mistakes."""
         known = [term for term in self.vectorizer.vocabulary_ if " " not in term]
@@ -71,8 +94,15 @@ class Recommender:
 
     def search(self, query, top_k=5, max_price=None, category=None):
         """Return the products that best match the typed text."""
-        query_vector = self.vectorizer.transform([self.normalize_query(query)])
+        text = self.normalize_query(query)
+        query_vector = self.vectorizer.transform([text])
         scores = cosine_similarity(query_vector, self.matrix).flatten()
+
+        wanted = TYPE_WORDS & set(text.split())
+        if wanted:
+            for index, words in enumerate(self.title_words):
+                if not wanted & words:
+                    scores[index] = 0
         return self._rank(scores, top_k, max_price, category)
 
     def similar(self, product_id, top_k=5, max_price=None, category=None):
