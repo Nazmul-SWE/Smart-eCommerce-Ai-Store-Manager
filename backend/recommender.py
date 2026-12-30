@@ -1,15 +1,26 @@
 """Module A: product search and similar items using TF-IDF (runs locally)."""
 import re
+from difflib import get_close_matches
 from pathlib import Path
 
 import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "products.csv"
 TEXT_COLUMNS = ["name", "category", "color", "tags", "description"]
 RESULT_COLUMNS = ["product_id", "name", "category", "price", "stock_qty", "color"]
 NO_MATCH_MESSAGE = "No matching products found."
+
+# Customer words that the catalog writes differently
+SYNONYMS = {"phone": "smartphone", "mobile": "smartphone", "cellphone": "smartphone",
+            "fridge": "refrigerator", "earphone": "earphone earbud"}
+
+# Ordinary words that name no product and must never be "spell corrected"
+CHAT_WORDS = set("""hav want need buy sell show tell price cost available availability stock
+product item thing store shop please weather today name joke rule ignore say taka bdt
+gift mother father friend looking something anything cheap cheaper cheapest expensive
+best good new does dont got kind type much many""".split())
 
 
 def singular(word):
@@ -27,6 +38,13 @@ def clean(text):
     return " ".join(singular(word) for word in words)
 
 
+def meaningful_words(text):
+    """The words of a question that could describe a product."""
+    return [word for word in clean(text).split()
+            if len(word) > 1 and not word.isdigit()
+            and word not in ENGLISH_STOP_WORDS and word not in CHAT_WORDS]
+
+
 class Recommender:
     def __init__(self, data_file=DATA_FILE):
         self.products = pd.read_csv(data_file)
@@ -38,9 +56,22 @@ class Recommender:
         self.vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words="english")
         self.matrix = self.vectorizer.fit_transform(combined.apply(clean))
 
+    def normalize_query(self, text):
+        """Apply synonyms and fix small spelling mistakes."""
+        known = [term for term in self.vectorizer.vocabulary_ if " " not in term]
+        words = []
+        for word in meaningful_words(text):
+            if word in SYNONYMS:
+                word = SYNONYMS[word]
+            elif word not in known and len(word) >= 4:
+                close = get_close_matches(word, known, n=1, cutoff=0.8)
+                word = close[0] if close else word
+            words.append(word)
+        return " ".join(words)
+
     def search(self, query, top_k=5, max_price=None, category=None):
         """Return the products that best match the typed text."""
-        query_vector = self.vectorizer.transform([clean(query)])
+        query_vector = self.vectorizer.transform([self.normalize_query(query)])
         scores = cosine_similarity(query_vector, self.matrix).flatten()
         return self._rank(scores, top_k, max_price, category)
 
