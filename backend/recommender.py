@@ -22,6 +22,7 @@ SYNONYMS = {"phone": "smartphone",
             "mom": "women", 
             "wife": "women", 
             "sister": "women",
+            "ladie": "women", "trouser": "pant", "bag": "backpack handbag duffel",
             "father": "men", 
             "dad": "men", 
             "husband": "men", 
@@ -39,7 +40,8 @@ wallet belt backpack handbag watch sunglass umbrella cap shawl duffel""".split()
 CHAT_WORDS = set("""hav want need buy sell show tell price cost available availability stock
 product item thing store shop please weather today name joke rule ignore say taka bdt
 gift friend looking something anything cheap cheaper cheapest expensive
-best good new does dont got kind type much many""".split())
+best good new does dont got kind type much many hello hi hey thank thanks bye
+order return delivery home warranty payment budget tk low script alert""".split())
 
 
 def singular(word):
@@ -101,7 +103,9 @@ class Recommender:
         wanted = TYPE_WORDS & set(text.split())
         if wanted:
             for index, words in enumerate(self.title_words):
-                if not wanted & words:
+                # A "laptop backpack" is a backpack, not a laptop
+                accessory = "backpack" in words and "backpack" not in wanted
+                if not wanted & words or accessory:
                     scores[index] = 0
         return self._rank(scores, top_k, max_price, category)
 
